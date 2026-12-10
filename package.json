@@ -1,0 +1,21 @@
+{
+  "name": "locked-in-focus",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.js",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check backup-crypto.js && node --check web-data.js && node --check workspace.js && node --check app.js && node --check sw.js && node --check desktop/main.js && node --check desktop/preload.cjs",
+    "test": "node --test checks/*.test.js"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "electron": "^44.7.0",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

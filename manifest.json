@@ -1,0 +1,17 @@
+{
+  "name": "LOCKED IN \u2014 make starting easier",
+  "short_name": "LOCKED IN",
+  "description": "A free, local workspace for tasks, notes and focus. No account, cloud AI, or analytics.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f1",
+  "theme_color": "#f7f6f1",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

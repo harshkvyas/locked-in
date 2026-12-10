@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'" />
+    <meta name="description" content="A private workspace for your projects, notes, tasks, and one small next step. Free core, no account required." />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./workspace.css" />
+    <title>LOCKED IN — make starting easier</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a href="#home" class="brand" aria-label="LOCKED IN home"><span class="brand-mark">L</span><span>locked in<span class="brand-period">.</span></span></a>
+      <nav aria-label="Main navigation">
+        <button id="workspace-nav-label" class="nav-link active" data-view="workspace">Workspace</button>
+        <button class="nav-link" data-view="home">Focus</button>
+        <button class="nav-link" data-view="planner">My plan</button>
+        <button class="nav-link" data-view="learn">Your pattern</button>
+      </nav>
+      <button class="icon-button" id="settings-button" aria-label="Open settings" title="Settings">⚙</button>
+    </header>
+
+    <main>
+      <aside class="storage-notice hidden" id="storage-notice" role="status"><p id="storage-message"></p><button class="secondary-button hidden" id="export-original">Export original file · may include private data</button><button class="text-button" data-view="settings">Open data settings</button></aside>
+      <aside id="teen-guidance" class="teen-guidance" hidden><b>Today</b><span>Choose one task. Try a short focus block. Come back whenever you need.</span></aside>
+      <section class="view active" id="view-workspace" aria-labelledby="workspace-title"></section>
+      <section class="view" id="view-home" aria-labelledby="page-title">
+        <div class="hero-grid">
+          <div class="intro">
+            <p class="eyebrow"><span class="live-dot"></span> YOUR FOCUS, YOUR RULES</p>
+            <h1 id="page-title">Make starting<br /><span>easier.</span></h1>
+            <p id="focus-guidance" class="lede">No perfect plan required. Pick one thing, choose a small first move, and begin.</p>
+      <div class="privacy-note"><span aria-hidden="true">◉</span> Private by default <span class="note-divider">·</span> No account required <span class="note-divider">·</span> Optional AI</div>
+          </div>
+          <aside class="today-card" aria-label="Your activity">
+            <div class="today-heading"><span class="eyebrow">YOUR SPACE</span><span class="today-date" id="today-date"></span></div>
+            <p class="today-number" id="sessions-today">0</p>
+            <p class="today-caption">starts today</p>
+            <div class="today-rule"></div>
+            <p class="today-foot" id="sessions-total">Every start counts. No streaks to lose.</p>
+          </aside>
+        </div>
+
+        <div class="workbench">
+          <div class="workbench-main">
+            <div class="section-heading">
+              <div><p class="eyebrow">RIGHT NOW</p><h2>What’s on your mind?</h2></div>
+              <span class="step-tag">1 <span>of</span> 2</span>
+            </div>
+            <label class="sr-only" for="task-input">Your task</label>
+            <textarea id="task-input" rows="2" maxlength="220" placeholder="e.g. Open the assignment and read question one"></textarea>
+            <div class="context-row">
+              <fieldset class="context-group">
+                <legend>How big does it feel?</legend>
+                <div class="choice-row" id="size-choices">
+                  <button class="choice selected" data-value="small">Small</button>
+                  <button class="choice" data-value="medium">Medium</button>
+                  <button class="choice" data-value="large">Big / blurry</button>
+                </div>
+              </fieldset>
+              <fieldset class="context-group">
+                <legend>Energy right now?</legend>
+                <div class="choice-row" id="energy-choices">
+                  <button class="choice" data-value="low">Low</button>
+                  <button class="choice selected" data-value="steady">Steady</button>
+                  <button class="choice" data-value="high">Amped</button>
+                </div>
+              </fieldset>
+            </div>
+            <div class="recommendation" id="recommendation">
+              <div class="rec-icon" aria-hidden="true">↗</div>
+              <div class="rec-copy"><span class="eyebrow">A STARTING POINT</span><p><strong id="recommendation-text">Try 10 minutes.</strong> You can change it any time.</p><small id="recommendation-reason">A short, low-pressure first session.</small></div>
+              <label class="duration-select"><span class="sr-only">Change suggested session length</span><select id="duration-select" aria-label="Session length"><option value="5">5 min</option><option value="10" selected>10 min</option><option value="15">15 min</option><option value="25">25 min</option></select></label>
+            </div>
+            <div class="action-row">
+              <button class="primary-button" id="start-button"><span>Start a focus session</span><span aria-hidden="true">↗</span></button>
+              <p class="microcopy">Starting is the win. You can stop or change course whenever.</p>
+            </div>
+          </div>
+          <aside class="side-note">
+            <div class="scribble" aria-hidden="true">✳</div>
+            <p class="eyebrow">A REMINDER</p>
+            <p class="side-quote">You don’t have to finish it.<br /><em>Just meet it.</em></p>
+            <p class="side-credit">One small, visible next action is enough.</p>
+            <button class="text-button" id="shuffle-nudge">Give me another nudge <span aria-hidden="true">↻</span></button>
+          </aside>
+        </div>
+        <p class="focus-platform-note">The browser and desktop timer keep time from a deadline while this page is open. They do not block other apps or confirm task completion. Closing the page ends this timer; use the native app’s Protect tools for supported app blocking.</p>
+        <div class="home-add-row"><span>Need to get it out of your head first?</span><button class="text-button" data-view="planner">Add it to your free plan ↗</button></div>
+        <footer class="page-foot"><span>Built for real brains, not perfect routines.</span><button class="text-button" data-view="reality">Why it’s free <span aria-hidden="true">↗</span></button></footer>
+      </section>
+
+      <section class="view" id="view-planner" aria-labelledby="planner-title">
+        <div class="simple-head"><p class="eyebrow">A FULL PLANNER. NO FEATURE TIERS.</p><h1 id="planner-title">Your plan<span>.</span></h1><p class="lede">Capture everything, pick a time if useful, and break work into steps. Unlimited tasks and planning tools are included. Saved on this device.</p></div>
+        <div class="planner-layout">
+          <section class="panel task-capture"><p class="eyebrow">GET IT OUT OF YOUR HEAD</p><h2>Add a task</h2>
+            <form id="task-form">
+              <label for="new-task-title">What do you need to do?</label><input id="new-task-title" maxlength="160" placeholder="e.g. Start the lab report" required />
+              <label for="new-task-page">Project (optional)</label><select id="new-task-page"><option value="">Inbox · decide later</option></select>
+              <div class="planner-fields"><div><label for="new-task-time">Plan / nudge at</label><input id="new-task-time" type="time" /></div><div><label for="new-task-length">First focus block</label><select id="new-task-length"><option>5</option><option selected>10</option><option>15</option><option>25</option></select></div></div>
+              <p class="reminder-limit">Optional nudge appears while this app is open.</p>
+              <div class="label-action-row"><label for="new-task-steps">Break it into steps (optional, one per line)</label></div><textarea id="new-task-steps" rows="3" maxlength="500" placeholder="Open the document&#10;Find the prompt&#10;Write one rough sentence"></textarea><p class="reminder-limit">Write your own small next steps. Nothing is sent to a cloud service.</p>
+              <button class="primary-button" type="submit">Add to my plan <span>＋</span></button>
+            </form>
+            <p class="planner-note">Manual planning is always available. AI suggestions are optional, editable, and never saved until you add the task.</p>
+          </section>
+          <section class="panel task-list-panel"><div class="task-list-heading"><div><p class="eyebrow">TODAY, AT YOUR PACE</p><h2 id="plan-count">Your tasks</h2></div><button class="text-button" id="clear-completed">Clear completed</button></div><div class="task-list" id="task-list"></div><div class="empty-plan" id="empty-plan"><span>☁</span><h3>Room for your thoughts.</h3><p>Add one task. Or leave this space empty until you need it.</p></div></section>
+        </div>
+        <div class="planner-limit-note"><span>⇄</span><div><b>Move your plan between devices for free.</b><p>Export your data from Settings and import it on another device. Automatic cloud sync is not included in this no-server version.</p><button class="text-button" id="planner-export">Export my data ↗</button></div></div>
+        <footer class="page-foot"><span>No task limits. No premium planning tier.</span><button class="text-button" data-view="reality">Compare paid apps ↗</button></footer>
+      </section>
+
+      <section class="view" id="view-session" aria-labelledby="session-title">
+        <div class="session-shell">
+          <button class="back-link" id="end-session">End session</button>
+          <p class="eyebrow"><span class="live-dot"></span> YOUR SESSION</p>
+          <h1 id="session-title">One thing.<br /><span>For now.</span></h1>
+          <p class="session-task" id="session-task">Start with the first tiny move.</p>
+          <div class="timer-wrap">
+            <div class="timer-ring" id="timer-ring"><svg viewBox="0 0 240 240" aria-hidden="true"><circle class="ring-track" cx="120" cy="120" r="107"></circle><circle class="ring-progress" id="ring-progress" cx="120" cy="120" r="107"></circle></svg><div class="timer-content"><span id="timer-display">10:00</span><small>YOU’RE HERE</small></div></div>
+          </div>
+          <div class="session-controls"><button class="secondary-button" id="pause-button">Pause</button><button class="primary-button" id="finish-button">I’m done for now <span>✓</span></button></div>
+          <p class="session-footnote">Timer is a gentle container, not a test. Leave whenever you want.</p>
+          <div class="feedback-panel hidden" id="feedback-panel">
+            <p class="eyebrow">QUICK CHECK-IN</p><h2>How did that length feel?</h2>
+            <p class="feedback-sub">Your answer tunes the next suggestion for situations like this.</p>
+            <div class="feedback-options"><button data-rating="short">Too short <span>→</span></button><button data-rating="good">Good fit <span>✓</span></button><button data-rating="long">Too long <span>↘</span></button></div>
+            <button class="text-button skip-feedback" id="skip-feedback">Skip for now</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-learn" aria-labelledby="learn-title">
+        <div class="simple-head"><p class="eyebrow">A MODEL YOU CAN UNDERSTAND</p><h1 id="learn-title">Your pattern<span>.</span></h1><p class="lede">A tiny, local learning model remembers which session lengths feel like a fit for different kinds of moments.</p></div>
+        <div class="learn-grid"><article class="panel model-panel"><div class="panel-top"><span class="panel-icon">⌁</span><span class="eyebrow">ON-DEVICE PERSONALIZATION</span></div><h2>What it learns</h2><p>When you tell us a session felt too short, right, or too long, we update the suggestion for that context. Context means the task size and your chosen energy level.</p><div class="model-steps"><div><b>01</b><span>You choose a task and context</span></div><div><b>02</b><span>You start with a suggested length</span></div><div><b>03</b><span>Your optional rating nudges the next pick</span></div></div><div class="model-disclaimer">This is preference learning, not a clinical model. It does not diagnose you or measure attention.</div></article><article class="panel pattern-panel"><div class="panel-top"><span class="panel-icon">◷</span><span class="eyebrow">YOUR FEEDBACK</span></div><h2 id="feedback-count">No feedback yet</h2><p id="pattern-copy">The first few sessions use a gentle 10-minute default. Tell us what fits and the suggestions will adapt.</p><div class="pattern-chart" id="pattern-chart" aria-label="Ratings by session length"></div><button class="text-button" id="export-data">Export my data <span>↓</span></button></article></div>
+        <div class="model-details"><h2>How the learning works</h2><p>Each session length has a small preference score for each context. A “good fit” nudges that length up. “Too short” shifts the suggestion longer; “too long” shifts it shorter. Recent feedback matters more, and your choice always overrides the suggestion.</p><p>There is no hidden profile and no remote training. The full history is stored in this browser. Clear site data or use another browser and your history will not follow you.</p></div>
+        <footer class="page-foot"><span>Personalization you can inspect and reset.</span><button class="text-button" id="reset-learning">Reset learning data <span>↻</span></button></footer>
+      </section>
+
+      <section class="view" id="view-reality" aria-labelledby="reality-title">
+        <div class="simple-head reality-head"><p class="eyebrow">NO TAKEDOWNS. JUST RECEIPTS.</p><h1 id="reality-title">A reality check<br /><span>on paid apps.</span></h1><p class="lede">Paid doesn’t automatically mean predatory. Free doesn’t automatically mean better. Compare what’s included, what costs extra, and what the evidence can actually support.</p></div>
+        <div class="reality-banner"><span>Our standard</span><p>Product features can be useful. Their presence alone does not prove they improve ADHD symptoms or work for every neurotype.</p></div>
+        <section class="free-included"><div><p class="eyebrow">WHAT WE PUT BEHIND $0</p><h2>The useful basics stay free.</h2><p>No free-tier limits inside the app. All core features work in the browser.</p></div><div class="free-feature-grid"><article><b>01</b><h3>Full web planner</h3><p>Tasks, time plans, and your focus flow in one browser app.</p></article><article><b>02</b><h3>Task steps &amp; durations</h3><p>Write your own first steps and choose from all focus lengths.</p></article><article><b>03</b><h3>Unlimited task list</h3><p>No project cap, paid upgrade, ads, or account needed.</p></article><article><b>04</b><h3>Private personalization</h3><p>Explicit feedback tunes focus-length suggestions on this device.</p></article></div></section>
+        <div class="comparison-list" id="comparison-list"></div>
+        <div class="reality-verdict"><span class="verdict-mark">!</span><div><p class="eyebrow">THE HONEST TAKE</p><h2>Subscriptions can fund real work.</h2><p>Paid planners may offer sync, calendars, polished apps, reminders, and ongoing support. The question is whether those features help <em>you</em> enough to justify the cost. LOCKED IN is a small free alternative for starting a task and adapting session length. It is not a replacement for calendars, clinical care, or every paid product’s full feature set.</p></div></div>
+        <div class="sources-block"><div><p class="eyebrow">CHECK THE SOURCES</p><h2>Where this comparison comes from</h2></div><ul id="source-list"></ul><p class="source-date">Prices/features checked October 7, 2026. Prices can vary by region, platform, and promotion. Recheck the linked pages before publishing a comparison.</p></div>
+        <footer class="page-foot"><span>Free to use. Open to inspect.</span><button class="text-button" data-view="home">Try a session <span>↗</span></button></footer>
+      </section>
+
+      <section class="view" id="view-settings" aria-labelledby="settings-title">
+        <div class="simple-head"><p class="eyebrow">YOUR DATA, YOUR CALL</p><h1 id="settings-title">Settings<span>.</span></h1><p class="lede">Local data, encrypted backups, and sharing only when you choose to write a report.</p></div>
+        <div class="settings-grid">
+          <article class="panel"><p class="eyebrow">YOUR LOCAL LAYOUT</p><h2>Keep it simple</h2><label class="export-choice"><input type="checkbox" id="teen-layout" /> Teen layout (13–16)</label><p>Shorter Today and Focus guidance. Sensitive setup is hidden in this layout. This optional preference stays on your device; it is not age verification or a parental control.</p><p>For US users ages 13+. No account, cloud AI, analytics or app uploads. Actual app blocking requires the native app’s Protect tools.</p></article>
+          <article class="panel personalization-panel" id="profile-panel"><p class="eyebrow">OPTIONAL · LOCAL ONLY</p><h2>Your saved setup</h2><p id="personal-profile-summary">Not set up. Your answers stay on this device.</p><div class="profile-actions"><button class="secondary-button" id="personalize-button">Edit local setup</button><button class="text-button" id="delete-profile">Delete setup &amp; saved ideas</button></div><p class="reminder-limit" id="personal-options-status">Existing setup and saved ideas remain local. Cloud AI is not connected.</p><div class="personal-options" id="personal-options"></div></article>
+          <article class="panel"><h2>Backups &amp; privacy</h2><p>Your working data stays in browser storage, which is not an app-encrypted vault. Exported backups use password encryption by default. Your password is never saved or uploaded; a forgotten password cannot be recovered.</p><label class="export-choice"><input type="checkbox" id="export-receipts" /> Include private completion receipts and evidence links in this export</label><label class="export-choice"><input type="checkbox" id="export-profile" /> Include private setup and saved ideas in this export</label><p class="reminder-limit">Both are off by default. Ordinary pages, notes, tasks and history are always included. An explicit readable JSON alternative is available with a warning. Imports: encrypted files up to 8 MB with up to 5 MB unlocked content; readable JSON up to 5 MB. Native and browser data formats differ.</p><button class="secondary-button" id="settings-export">Export protected backup</button><button class="text-button settings-import" id="settings-import">Import a backup</button><input class="sr-only" type="file" id="import-file" accept="application/json,.json" /></article>
+          <article class="panel"><h2>Reset</h2><p>Delete local data stops the timer and removes pages, notes, tasks, completion records, setup and learning history. Exported files, reports you submitted and old provider records are separate. Previous cloud connections are no longer loaded or used.</p><button class="danger-button" id="settings-reset">Delete local data</button></article>
+          <article class="panel report-panel" id="reports"><p class="eyebrow">ONLY IF YOU CHOOSE TO SHARE</p><h2>Report a bug or send feedback</h2><p>No automatic diagnostics, task text, health details, photos or device information are attached. Write only what you want to share. Your email provider may save or sync a draft. LOCKED IN does not send it.</p><label for="report-age">Self-reported age band (not stored)</label><select id="report-age"><option value="">Choose an age band</option><option value="under13">Under 13</option><option value="teen">13–17</option><option value="adult">18+</option></select><p id="report-age-help" class="reminder-limit"></p><label for="report-kind">Message type</label><select id="report-kind" disabled><option value="bug">Technical bug report</option><option value="feedback">Feedback / idea (18+)</option></select><label for="report-message">Your message</label><textarea id="report-message" rows="4" maxlength="2000" placeholder="Describe the app issue. Leave out personal and private details."></textarea><p id="report-error" class="completion-error" role="status"></p><div class="report-actions"><button id="report-preview-button" class="secondary-button" type="button" disabled>Preview exact draft</button><button id="report-clear" class="text-button" type="button">Clear</button></div><div id="report-preview" hidden><pre id="report-preview-text"></pre><button id="report-open" type="button" class="primary-button" disabled>Open this draft in my email app</button><p class="reminder-limit">Recipient: harshkapilvyas@gmail.com. Sending requires a separate action in your email app. Support availability and email delivery are not guaranteed.</p></div></article>
+          <article class="panel"><h2>About this tool</h2><p>A free local planning tool for ages 13+ in the US. It is not medical care, a diagnostic tool, a therapy, or an emergency service. There is no age verification or claim of parental consent. Focus-length suggestions use only your explicit local ratings.</p><a class="text-button" href="./guide.html#usage" target="_blank" rel="noopener noreferrer">Usage guide ↗</a><a class="text-button" href="./guide.html#privacy" target="_blank" rel="noopener noreferrer">Privacy &amp; backups ↗</a><a class="text-button" href="./guide.html#terms" target="_blank" rel="noopener noreferrer">Terms &amp; support ↗</a></article>
+        </div>
+        <footer class="page-foot"><span>Made with care, still learning.</span><button class="text-button" data-view="home">Back to focus</button></footer>
+      </section>
+    </main>
+
+    <dialog class="product-dialog backup-dialog" id="backup-dialog" aria-labelledby="backup-title"><form id="backup-form" class="dialog-inner"><p class="eyebrow">LOCAL FILE · NO UPLOAD</p><h2 id="backup-title">Protect your backup</h2><p id="backup-content-summary"></p><p id="backup-hint" class="wizard-help"></p><div id="backup-password-row"><label for="backup-password">Password</label><input id="backup-password" type="password" autocomplete="new-password" maxlength="1024" /></div><div id="backup-confirm-row"><label for="backup-password-confirm">Confirm password</label><input id="backup-password-confirm" type="password" autocomplete="new-password" maxlength="1024" /></div><label class="export-choice" id="backup-plain-option"><input id="backup-plaintext" type="checkbox" /> Use unencrypted readable JSON instead</label><p id="backup-error" class="completion-error" role="status" aria-live="polite"></p><div class="completion-actions"><button id="backup-submit" type="submit" class="primary-button">Create encrypted backup</button><button id="backup-cancel" type="button" class="text-button">Cancel</button></div></form></dialog>
+    <dialog class="product-dialog completion-dialog" id="completion-dialog" aria-labelledby="completion-title"><form id="completion-form" class="dialog-inner">
+      <p class="eyebrow">A SMALL RECEIPT · OPTIONAL</p><h2 id="completion-title">What did you finish?</h2><p id="completion-task-title"></p>
+      <p class="wizard-help">Marking complete is your self-report. A note or link can help you remember the result. This app does not verify a Duolingo lesson, assess your work, or contact another service.</p>
+      <label for="completion-note">What finished? <span>(optional)</span></label><textarea id="completion-note" rows="3" maxlength="1000" placeholder="e.g. Finished one Spanish lesson and practiced past tense."></textarea>
+      <label for="completion-link">Evidence link <span>(optional · HTTPS)</span></label><input id="completion-link" type="url" maxlength="2048" placeholder="https://…" inputmode="url" autocomplete="off" />
+      <p class="reminder-limit">Keep private links and credentials out. Links stay on this device and are opened only when you choose. Screenshot attachments are available only in the native app.</p>
+      <p id="completion-error" class="completion-error" role="status" aria-live="polite"></p>
+      <div class="completion-actions"><button class="primary-button" type="submit">Save completion</button><button class="secondary-button" id="completion-without-evidence" type="button">Complete without evidence</button><button class="text-button" id="completion-cancel" type="button">Keep working</button></div>
+    </form></dialog>
+    <dialog class="product-dialog" id="personalize-dialog" aria-labelledby="profile-dialog-title"><div class="dialog-inner"><div id="profile-wizard-content"></div></div></dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./backup-crypto.js" defer></script>
+    <script src="./web-data.js" defer></script>
+    <script src="./workspace.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

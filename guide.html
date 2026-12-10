@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f6f1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; frame-src 'none'; form-action 'none'" />
+    <title>Usage, privacy & terms — LOCKED IN</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar guide-topbar"><a class="brand" href="./index.html"><span class="brand-mark">L</span>locked in.</a><a href="./index.html">Open the planner ↗</a></header>
+    <main class="guide-page">
+      <p class="eyebrow">A SMALL TOOL. CLEAR EXPECTATIONS.</p>
+      <h1>Your guide to LOCKED IN.</h1>
+      <p class="lede">Capture a thought, connect it to a project, return to one next step.</p>
+      <p>Updated October 20, 2026. This page covers the browser and optional desktop app. The native iOS app has its own offline guide and privacy policy in Settings.</p>
+      <nav class="guide-nav" aria-label="Guide sections"><a href="#usage">How to use it</a><a href="#privacy">Privacy policy</a><a href="#terms">Usage terms</a><a href="#support">Support</a></nav>
+
+      <section class="panel" id="usage" aria-labelledby="usage-title">
+        <p class="eyebrow">GET STARTED</p><h2 id="usage-title">Keep the next move small.</h2>
+        <ol>
+          <li>Capture a task in Workspace → Inbox, or use My plan. Project assignment, steps, and planned time are optional.</li>
+          <li>Make a project page when context helps. Add notes and a short “When I come back” note, then link tasks from the same planner.</li>
+          <li>Return to the page to see its first open task and first unfinished step. Choose Start, or write one action in Focus. Pick a session length you can manage.</li>
+          <li>Pause or finish when needed. An interruption does not erase your progress.</li>
+          <li>Optionally rate the session length. Only explicit ratings tune future suggestions in the same task-size and energy context. You can always override them.</li>
+        </ol>
+        <h3>Keep pages useful</h3><p>Notes save locally while you type. If a storage warning appears, export before closing. Leave a concrete return note, such as “Open the draft and finish the first example.” Tasks shown on a page are the same tasks as My plan. Unassigned tasks stay in Inbox. Deleting a page removes its notes and moves linked tasks to Inbox; it does not delete those tasks. This workspace is available in the browser and desktop app; native iOS remains separate.</p>
+        <h3>Skip what you do not need</h3><p>Every setup question is optional. No diagnosis, label, account, or AI connection is required. Delete setup and strategy ideas separately in Settings.</p>
+        <h3>Finished work is your report</h3><p>Marking a task done can save a timestamp and optional completion note or HTTPS link. These records are supplied by you, not independently verified. A focus timer ending does not prove the task is finished. Reopening keeps its earlier completion history. Native iOS has a separate photo/screenshot option and task-first Screen Time protection; browser/desktop does not block other apps or connect to Duolingo.</p>
+        <h3>Reminders and timers</h3><p>Browser time nudges appear only while the app is open and visible. Browser timers can be delayed in the background and are not restored after closing. Use an independent calendar or alarm for important deadlines. Inbox is a local task list, not an email connection. This version has no email, calendar, school-portal connection, automatic sync, or app blocking.</p>
+        <h3>Local tools and optional Teen layout</h3><p>This US version is for ages 13+. No account or cloud AI connection is used. Write your own steps; local ratings suggest a session length. Teen layout (13–16) is an optional on-device preference with shorter guidance and hidden sensitive setup. It does not verify age, establish parental consent, or provide parental controls.</p>
+        <h3>Completion records</h3><p>A note or HTTPS link can accompany your self-reported completion. It is not independently verified. Browser/desktop does not authenticate Duolingo or block other apps. Native Protect uses supported Apple Screen Time controls; its separate guide explains permission requirements and task-first mode.</p>
+      </section>
+
+      <section class="panel" id="privacy" aria-labelledby="privacy-title">
+        <p class="eyebrow">BROWSER &amp; DESKTOP PRIVACY POLICY</p><h2 id="privacy-title">What stays here. What can leave.</h2>
+        <h3>Local planner data</h3><p>Project titles, page notes, “When I come back” notes, task assignments, tasks, steps, planned times, self-reported completion timestamps/notes/links, focus history, ratings, setup choices, and saved strategy ideas stay in local storage on this device. Notes and completion records are not analyzed by AI. Evidence links open only when tapped; the app does not fetch or verify their content. Optional setup may include sensitive self-descriptions, diagnosis status, medication experience, and everyday patterns. We do not receive this stored planner data or use it for advertising. The app has no analytics, ad, or tracking SDK.</p>
+        <p>Browser storage is not an app-encrypted vault. People with access to your unlocked device or browser profile may access it. Clearing site data, uninstalling, or losing your device can remove it. Avoid passwords and information you are not authorized to keep. Browser/device backups follow your environment's settings; there is no automatic app sync.</p>
+        <h3>No app uploads or cloud AI</h3><p>Browser and desktop do not upload planner content, health/setup information, proof records, device diagnostics, usage events, or crash reports to us. There is no analytics, advertising, tracking, cloud AI client, or developer collection endpoint in this version. The desktop renderer denies HTTP(S) and WebSocket requests. Former ChatGPT connections are not loaded or used; removing this feature does not erase previously sent provider records or exports.</p>
+        <h3>Encrypted backups and deletion</h3><p>Exports are password-encrypted by default using AES-256-GCM, a fresh random salt and nonce, and PBKDF2-SHA256 with 600,000 iterations. The password stays in memory for the operation and is not saved or uploaded. There is no password recovery. Encryption protects the exported file; working browser storage remains readable to someone with access to the browser profile. The readable JSON alternative is explicit and warns before exporting an unencrypted file.</p>
+        <p>Setup/saved ideas and completion receipts are excluded by default with separate inclusion controls. Ordinary page notes, tasks and history are included, so both encrypted and readable backups can contain private content. Recovery exports of unreadable original storage are explicitly readable and cannot be redacted. Import accepts legacy browser JSON up to 5 MB and encrypted files up to 8 MB containing up to 5 MB unlocked content. A wrong password or invalid file leaves existing data and the timer intact. The native and browser data payloads differ; an encryption envelope alone does not make them interchangeable.</p>
+        <p>Deleting setup preserves pages and tasks. Deleting a page detaches its tasks to Inbox. Deleting a task removes its completion records. Delete local data clears the workspace and stops the timer. None removes exported copies, reports you voluntarily sent, original photos, or historical provider records. Use a current build to preserve newer fields.</p>
+        <h3>Hosting, Apple, and clicked links</h3><p>A hosted web copy still makes ordinary static-file requests; its host may receive IP addresses and connection metadata. Apple, TestFlight, the OS, and your chosen browser or email provider can process platform or diagnostic information under their own settings and policies independently of app code. We cannot promise zero collection across those services. An offline local copy avoids the app’s hosted-page requests.</p>
+        <p>Evidence and outside links open only when tapped, through your browser or OS. That destination receives the chosen URL and ordinary connection information under its practices. The app does not fetch evidence previews or add setup data to links. Offline caching stores only the app shell; there is no background synchronization or notification subscription.</p>
+        <h3>Reports only when you choose</h3><p>The Settings composer uses a self-reported age band held only in memory. The most restrictive band selected remains in effect for the current app/tab session; changing the dropdown or clearing the draft does not lift that restriction. Under 13 stops the composer and suggests adult-led generic support. Ages 13–17 can draft technical bug reports only; adults can choose feedback or a bug report. No date of birth or identity is requested, and the age band is not stored, verified, or included in the message.</p><p>You write a message and review the exact recipient, subject, and body before choosing to open an email draft. No task text, health details, logs, screenshots or device information are captured or automatically attached. LOCKED IN does not send the email. Your provider may save or sync the draft; sending is a separate action in that app. Reports you send are the only intentional developer collection surface, and support availability is not guaranteed.</p>
+      </section>
+
+      <section class="panel" id="terms" aria-labelledby="terms-title">
+        <p class="eyebrow">USAGE TERMS</p><h2 id="terms-title">Use it with care and control.</h2>
+        <h3>Purpose and responsible use</h3><p>LOCKED IN is a free planning and reflection tool provided by Harsh Vyas. The core has no account, subscription, ads, cloud AI, or paid feature tiers. Intended users are ages 13+ in the United States. Outside services and platform features have their own eligibility, limits, and terms. Features and availability may change; export what you need to keep.</p>
+        <p>You retain your rights in content you enter. Use content you own or have permission to use. Respect privacy, intellectual property, applicable law, and school/workplace rules. Do not use the app to plan harm, harassment, fraud, or unauthorized access. There is no public posting, user messaging, or moderated community here.</p>
+        <h3>Personal judgment and wellbeing</h3><p>The app does not diagnose, treat, assess medication, monitor emergencies, or provide clinical care. Self-reports and feeling check-ins are observations, not medical conclusions. Improvements in attention, grades, productivity, or symptoms are not guaranteed. Seek qualified professional advice for medical decisions. Do not rely on timers, reminders, or AI for safety-critical responsibilities.</p>
+        <h3>Reliability and your rights</h3><p>The app is provided as available and may contain errors. Keep independent backups and verify important dates and suggestions. To the extent allowed by law, no warranty of uninterrupted operation, accuracy, or suitability for a particular purpose is offered. These terms do not exclude consumer rights, warranties, or remedies that cannot legally be excluded, or override applicable open-source/platform terms.</p>
+        <h3>Software and other services</h3><p>Original project code is MIT-licensed. Third-party components retain their own licenses. Archived third-party source and license files may remain in the repository; they are not used as a cloud connection by this version. Third-party names identify their services, without implying sponsorship or endorsement. LOCKED IN is independently built and is not affiliated with Notion. Distribution and branding rights require separate review before public release.</p>
+      </section>
+
+      <section class="panel" id="support" aria-labelledby="support-title">
+        <p class="eyebrow">CONTACT</p><h2 id="support-title">Report a problem or ask about privacy.</h2>
+        <p>Developer: Harsh Vyas · harshkapilvyas@gmail.com. Use the local composer in Settings to preview a report before opening your email app.</p>
+        <p>Describe technical behavior in your own words. Do not include names, private task text, health/setup details, account tokens, photos, backups, or logs. For users under 13, an adult can independently ask a generic support question without the child’s personal details. Support is not an emergency service.</p>
+      </section>
+      <footer class="page-foot"><a href="./index.html">Back to the planner</a><span>Start small. Stay in control.</span></footer>
+    </main>
+  </body>
+</html>
