@@ -1,4 +1,4 @@
-const CACHE = 'locked-in-shell-v10';
+const CACHE = 'locked-in-shell-v11';
 const SHELL = ['./', './index.html', './guide.html', './styles.css', './workspace.css', './web-data.js', './backup-crypto.js', './workspace.js', './app.js', './manifest.json', './icon.svg']
   .map((path) => new URL(path, self.registration.scope).href);
 self.addEventListener('install', (event) => event.waitUntil(caches.open(CACHE).then(async (cache) => {

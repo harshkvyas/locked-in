@@ -6,7 +6,7 @@ A local-first planner for starting, focusing, and picking up where you left off.
 - [Download for Apple Silicon Macs](https://github.com/harshkvyas/locked-in/releases/latest)
 - [Read the web and desktop privacy notice](https://harshkvyas.github.io/locked-in/guide.html#privacy)
 
-The browser app runs on a static host. Your tasks and workspace stay in browser storage. The macOS download is a local, unsigned-by-Developer-ID preview for Apple Silicon, so Gatekeeper may restrict it. The web app works without installation.
+The browser app runs on a static host. Your tasks and workspace stay in browser storage. The macOS download is an ad-hoc signed preview for Apple Silicon, so Gatekeeper may restrict it. The web app works without installation.
 
 ## Run from source
 
