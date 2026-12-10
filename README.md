@@ -1,6 +1,6 @@
 # LockedIn
 
-A local-first planner for starting, focusing, and picking up where you left off.
+A local-first planner for tasks, notes, and focus sessions. Pick a task, bring its first unfinished step into Focus, and start with one minute or set a longer timer. You can pause, return to the same step later, and save a short check-in.
 
 - [Try LockedIn in your browser](https://harshkvyas.github.io/locked-in/)
 - [Download for Apple Silicon Macs](https://github.com/harshkvyas/locked-in/releases/latest)
@@ -13,10 +13,6 @@ The browser app runs on a static host. Your tasks and workspace stay in browser 
 Use Node.js 22.12 or newer. Run `npm ci` and `npm start` for Electron, or `python3 -m http.server 8000 --bind 127.0.0.1` for the browser version. Run `npm run check` and `npm test` to check the web and desktop source.
 
 ## iPhone and iPad source
-
-LockedIn is a local-first planner for moments when starting or returning to a task is hard. Choose one task, bring its first unfinished step into Focus, and start with one minute or set a longer timer. You can pause, return to the same step after a distraction, and save a short check-in.
-
-## Run in Xcode
 
 Open [LockedIn.xcodeproj](ios/LockedIn.xcodeproj) in Xcode 26 or later. Choose the LockedIn scheme and an iPhone or iPad simulator, then Run.
 
